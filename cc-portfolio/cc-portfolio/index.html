@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Portfolio Manager</title>
+  <meta name="description" content="A premium, fully in-browser credit card portfolio tracker to manage cards and limits.">
+  <!-- Google Fonts Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <h1>Credit Card Portfolio</h1>
+        <p class="subtitle">Securely manage your card limits and network distribution in-browser.</p>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Total Credit Portfolio Limit</span>
+        <h2 class="summary-value">₹<span id="total-limit-display">0.00</span></h2>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <section class="form-section">
+        <div class="glass-card">
+          <h2>Add New Credit Card</h2>
+          <form id="card-form" novalidate>
+            <div class="form-group">
+              <label for="scraped-card-select">Quick-Fill from Scraped Indian Cards</label>
+              <select id="scraped-card-select">
+                <option value="">-- Select a card to auto-fill --</option>
+                <!-- Loaded dynamically from scraped_cards.json -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="card-name">Card Name / Bank</label>
+              <input type="text" id="card-name" placeholder="e.g., HDFC Tata Neu Plus" required maxlength="50" autocomplete="off">
+              <span class="error-msg" id="name-error">Please enter a valid card name.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="card-limit">Credit Limit (₹)</label>
+              <input type="number" id="card-limit" placeholder="e.g., 150000" min="0" step="1" required>
+              <span class="error-msg" id="limit-error">Please enter a positive limit amount.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-network">Network</label>
+                <select id="card-network" required>
+                  <option value="visa">Visa</option>
+                  <option value="mastercard">Mastercard</option>
+                  <option value="rupay">RuPay</option>
+                  <option value="amex">American Express</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="card-theme">Card Theme</label>
+                <select id="card-theme" required>
+                  <option value="sapphire">Deep Sapphire Blue</option>
+                  <option value="gold">Gold Elite</option>
+                  <option value="emerald">Emerald Green</option>
+                  <option value="ruby">Velvet Red</option>
+                  <option value="charcoal">Titanium Charcoal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="scraped-details-box" id="scraped-details-box">
+              <h3>Official Scraped Details</h3>
+              <div class="scraped-fee-row">
+                <strong>Annual Fee:</strong> <span id="scraped-fee-val">-</span>
+              </div>
+              <div class="scraped-benefits-list">
+                <strong>Primary Benefits:</strong>
+                <ul id="scraped-benefits-ul"></ul>
+              </div>
+              <div class="scraped-source-row">
+                <a id="scraped-source-link" href="#" target="_blank">View Official Bank Page ↗</a>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-card-btn">
+              <span class="btn-text">Add Card to Portfolio</span>
+              <span class="btn-icon">+</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="portfolio-section">
+        <div class="section-header">
+          <h2>My Indian Credit Cards</h2>
+        </div>
+        <div id="portfolio-list" class="portfolio-grid">
+          <!-- Dynamically generated cards will inject here -->
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
